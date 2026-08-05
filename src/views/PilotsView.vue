@@ -33,6 +33,9 @@ export default {
 			clockAnimationDelay: "2500",
 		};
 	},
+	mounted() {
+		if (typeof window !== 'undefined') console.log('PilotsView mounted, pilots:', this.pilots.map(p => p.callsign));
+	},
 	methods: {
 		setAnimate() {
 			if (this.animate) {

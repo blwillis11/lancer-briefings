@@ -116,15 +116,21 @@ export default {
 			let filePromises = Object.keys(files).map(path => files[path]());
 			let fileContents = await Promise.all(filePromises);
 			fileContents.forEach(content => {
-				let pilotFromJson = JSON.parse(JSON.stringify(content));
+				let mod = JSON.parse(JSON.stringify(content));
+				let pilotFromJson = mod && mod.default ? mod.default : mod;
 				// In case the pilot was added from a copy on compcon via sharecode, remove the "reference mark" symbol
-				pilotFromJson.name = pilotFromJson.name.replace("※", "");
-				pilotFromJson.callsign = pilotFromJson.callsign.replace("※", "");
-				let pilotFromVue = this.pilotSpecialInfo[pilotFromJson.callsign.toUpperCase()];
+				if (pilotFromJson && pilotFromJson.name) pilotFromJson.name = pilotFromJson.name.replace("※", "");
+				if (pilotFromJson && pilotFromJson.callsign) pilotFromJson.callsign = pilotFromJson.callsign.replace("※", "");
+				let pilotFromVue = {};
+				if (pilotFromJson && pilotFromJson.callsign && this.pilotSpecialInfo) {
+					pilotFromVue = this.pilotSpecialInfo[pilotFromJson.callsign.toUpperCase()] || {};
+				}
 				let pilot = {
 					...pilotFromJson,
 					...pilotFromVue,
 				};
+				if (!pilot.clocks) pilot.clocks = [];
+				if (!pilot.reserves) pilot.reserves = [];
 				this.pilots = [...this.pilots, pilot];
 				pilot.clocks.forEach(content => {
 					let clock = {};
@@ -150,6 +156,11 @@ export default {
 					this.reserves = [...this.reserves, reserve];
 				});
 			});
+			// expose for debugging in browser console
+			if (typeof window !== 'undefined') {
+				window.__pilots = this.pilots;
+				console.log('Pilots imported:', this.pilots.map(p=>p.callsign));
+			}
 		},
 	},
 };

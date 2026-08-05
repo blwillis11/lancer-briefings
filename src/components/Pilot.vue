@@ -249,17 +249,23 @@ export default {
       })
     },
     getActiveMech() {
-      const activeMechID = this.pilot.state.active_mech_id
-      const mech = this.pilot.mechs.find((obj) => {
-        return obj.id === activeMechID
-      })
+      const activeMechID = this.pilot && this.pilot.state ? this.pilot.state.active_mech_id : null
+      const mechs = Array.isArray(this.pilot && this.pilot.mechs) ? this.pilot.mechs : []
+      const mech = activeMechID ? mechs.find((obj) => obj && obj.id === activeMechID) : null
 
       if (mech) {
         this.activeMech = mech
-      }
-      else {
-        // default to missing frame in case pilot has no mechs
-        this.pilot.mechs[0] ? this.activeMech = this.pilot.mechs[0] : lancerData.frames.find((obj) => { return obj.id === 'missing_frame' })
+      } else if (mechs.length > 0) {
+        this.activeMech = mechs[0]
+      } else {
+        this.activeMech = {
+          id: 'missing',
+          frame: null,
+          manufacturer: '',
+          frame_description: '',
+          frame_name: '',
+          mechtype: '',
+        }
       }
 
       let frame = this.frames.find((obj) => {
