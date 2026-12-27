@@ -85,7 +85,8 @@ This file contains all the import of lcp-related material. Look at line 150 for 
 
 The Campaign page holds the pilots you load from COMP/CON, mission results, clocks and a session log.
 
-1. In COMP/CON, export each pilot as JSON with the v2 legacy option, then load the files on the Campaign page. Load a pilot again after it levels up to update it. Share codes can't be read directly, because COMP/CON only gives API access on request.
+1. In COMP/CON's pilot roster, open a pilot's options and choose `Export Pilot` (or use `Export` on a group), then load the file on the Campaign page. `Export v2 JSON` works too. Load a pilot again after it levels up to update it.
+   - Got a share code instead? In COMP/CON use `Import` > `Add from share code` > `Add as local copy`, then export that copy. The site can't read share codes itself, because COMP/CON only gives API access on request.
 2. Set mission results, tick clocks and write up sessions. Edits are kept in your own browser.
 3. To show them to the group, click `Save campaign file`, replace `src/assets/campaign/campaign.json` with the downloaded file, and commit it.
 

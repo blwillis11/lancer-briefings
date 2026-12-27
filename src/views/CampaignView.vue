@@ -35,8 +35,8 @@
 			</div>
 			<div class="panel">
 				<p class="hint">
-					Export a pilot from COMP/CON with the v2 legacy option, then load the file here. Loading a
-					pilot again updates it.
+					In COMP/CON's pilot roster, open a pilot's options and choose Export Pilot, then load the file
+					here. You can also export a whole group. Loading a pilot again updates it.
 				</p>
 				<label class="button">
 					Load pilot files
@@ -52,11 +52,18 @@
 				<p v-if="pilotMessage" role="status">{{ pilotMessage }}</p>
 				<p v-for="error in pilotErrors" :key="error" class="error" role="alert">{{ error }}</p>
 				<ul class="rows">
-					<li v-for="pilot in pilots" :key="pilot.id">
+					<li v-for="pilot in pilots" :key="pilot.id" class="wrap">
 						<div class="grow">
 							<strong>{{ pilot.callsign }}</strong>
 							<span>{{ pilot.name }}<template v-if="pilot.player_name"> / {{ pilot.player_name }}</template></span>
 						</div>
+						<select
+							v-if="isLinked(pilot) && pilot.mechs.length > 1"
+							:aria-label="`Active mech for ${pilot.callsign}`"
+							:value="activeMech(pilot).id"
+							@change="chooseMech(pilot, $event.target.value)">
+							<option v-for="mech in pilot.mechs" :key="mech.id" :value="mech.id">{{ mech.name }}</option>
+						</select>
 						<span>LL {{ pilot.level }}</span>
 						<button v-if="isLinked(pilot)" type="button" :aria-label="`Remove ${pilot.callsign}`" @click="unlink(pilot)">
 							Remove
@@ -160,7 +167,7 @@ import {
 	newId,
 	publishedIsNewer,
 } from "@/lib/campaign";
-import { mergePilots, parsePilotExport } from "@/lib/pilot";
+import { activeMech, mergePilots, parsePilotExport } from "@/lib/pilot";
 
 const today = () => {
 	const now = new Date();
@@ -196,6 +203,10 @@ export default {
 		},
 	},
 	methods: {
+		activeMech,
+		chooseMech(pilot, id) {
+			this.campaign.pilots.find(x => x.id === pilot.id).chosenMechId = id;
+		},
 		link(text) {
 			const added = parsePilotExport(text);
 			this.campaign.pilots = mergePilots(this.campaign.pilots, added);

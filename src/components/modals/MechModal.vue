@@ -65,6 +65,7 @@
 
 <script>
 import { VueMarkdownIt } from '@f3ve/vue-markdown-it';
+import DOMPurify from 'dompurify';
 import { mechPortrait, pilotPortrait, usePlaceholder } from '@/lib/pilot';
 
 export default {
@@ -133,7 +134,7 @@ export default {
       let resolveMountSlots = (type, item, idx, arr) => {
         item = item || {id: "", flavorName: ""}
         const mountObj = this.weaponsData.find((obj) => { return item.id === obj.id }) || null
-        item.flavorName = mountObj?.name || "";
+        item.flavorName = mountObj?.name || item.name || "";
 
         switch (type) {
           case 'Main':
@@ -175,14 +176,14 @@ export default {
       let resolveMechSystems = (item, idx, arr) => {
         item = item || {id: "", flavorName: ""}
         const mountObj = this.systemsData.find((obj) => { return item.id === obj.id }) || null
-        item.flavorName = mountObj?.name || "ERR: DATA NOT FOUND";
+        item.flavorName = mountObj?.name || item.name || "ERR: DATA NOT FOUND";
 
         this.mechSystems = [...this.mechSystems, item]
       }
       this.activeLoadout.systems.forEach(resolveMechSystems);
     },
     getFrameDescription(){
-      return `<p> ${this.mech.frame_description} </p>`
+      return DOMPurify.sanitize(`<p> ${this.mech.frame_description} </p>`)
     }
   },
 }
