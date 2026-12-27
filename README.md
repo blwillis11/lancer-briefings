@@ -62,6 +62,7 @@ This folder holds all of the local image, audio and video assets.
 - `startup.ogg` - This is the sound that plays on page load.
 
 ### src/assets folder
+- `/campaign/campaign.json` - The published campaign: linked pilots, mission results, clocks and the session log. See [Tracking a campaign](#tracking-a-campaign).
 - `/clocks` - This is where the json for relevant mission or overarching story Clocks are held. You can add and configure clocks by adding or modifying json objects to the list.
 - `/events` - This is where the json for relevant mission or overarching story Clocks are held. You can add and configure clocks by adding or modifying json objects to the list.
 - `/LCPs` - This is where unzipped LCPs will be expected to be read from. I have kept an example of how to create a proper import via `wallflower-data`.
@@ -79,6 +80,16 @@ This folder holds all of the local image, audio and video assets.
 
 This file contains all the import of lcp-related material. Look at line 150 for an example of how to extract and import LCPs into this website.
 
+
+## Tracking a campaign
+
+The Campaign page holds the pilots you load from COMP/CON, mission results, clocks and a session log.
+
+1. In COMP/CON, export each pilot as JSON with the v2 legacy option, then load the files on the Campaign page. Load a pilot again after it levels up to update it. Share codes can't be read directly, because COMP/CON only gives API access on request.
+2. Set mission results, tick clocks and write up sessions. Edits are kept in your own browser.
+3. To show them to the group, click `Save campaign file`, replace `src/assets/campaign/campaign.json` with the downloaded file, and commit it.
+
+The file is public if the repository or the site is public, so keep GM secrets out of it.
 
 ## Hosting Recommendations
 

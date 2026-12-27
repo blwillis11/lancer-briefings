@@ -4,8 +4,8 @@
 		<Sidebar :animate="animate" :class="{ animate: animate }" />
 	</div>
 	<div id="router-view-container">
-		<router-view :animate="animate" :initial-slug="initialSlug" :missions="missions" :events="events"
-			:pilots="pilots" :clocks="clocks" :reserves="reserves" />
+		<router-view :animate="animate" :initial-slug="initialSlug" :missions="missionsWithStatus" :events="events"
+			:pilots="pilots" :clocks="allClocks" :reserves="allReserves" />
 	</div>
 	<svg style="visibility: hidden; position: absolute" width="0" height="0" xmlns="http://www.w3.org/2000/svg"
 		version="1.1">
@@ -27,6 +27,8 @@
 import Header from "./components/layout/Header.vue";
 import Sidebar from "./components/layout/Sidebar.vue";
 import Config from "@/assets/info/general-config.json";
+import { campaign } from "@/lib/campaign";
+import { callsignKey, mergePilots, normalizePilot } from "@/lib/pilot";
 
 export default {
 	components: {
@@ -44,10 +46,60 @@ export default {
 			clocks: [],
 			events: [],
 			missions: [],
-			pilots: [],
+			basePilots: [],
+			campaign,
 			reserves: [],
 			bonds: [],
 		};
+	},
+	computed: {
+		pilots() {
+			return mergePilots(this.basePilots, this.campaign.pilots).map(pilot => ({
+				// The views write display names onto the pilot, so give them a copy
+				...normalizePilot(pilot),
+				...(this.pilotSpecialInfo[callsignKey(pilot)] || {}),
+			}));
+		},
+		missionsWithStatus() {
+			return this.missions.map(mission => ({
+				...mission,
+				status: this.campaign.missionStatus[mission.slug] || mission.status,
+			}));
+		},
+		allClocks() {
+			const campaignClocks = this.campaign.clocks.map(clock => ({
+				...clock,
+				type: "Story",
+				subtitle: "Campaign clock",
+				color: "#ca6c07",
+			}));
+			const pilotClocks = this.pilots.flatMap(pilot =>
+				pilot.clocks.map(clock => ({
+					type: `Pilot Project // ${pilot.callsign}`,
+					result: "",
+					name: clock.title,
+					description: clock.description,
+					value: clock.progress,
+					max: clock.segments,
+					color: "#3CB043",
+				}))
+			);
+			return [...this.clocks, ...campaignClocks, ...pilotClocks];
+		},
+		allReserves() {
+			const pilotReserves = this.pilots.flatMap(pilot =>
+				pilot.reserves.map(({ type, name, description, label, cost, notes }) => ({
+					type,
+					name,
+					description,
+					label,
+					cost,
+					notes,
+					callsign: callsignKey(pilot),
+				}))
+			);
+			return [...this.reserves, ...pilotReserves];
+		},
 	},
 	created() {
 		this.setTitleFavicon(Config.defaultTitle + " MISSION BRIEFING", Config.icon);
@@ -115,52 +167,7 @@ export default {
 		async importPilots(files) {
 			let filePromises = Object.keys(files).map(path => files[path]());
 			let fileContents = await Promise.all(filePromises);
-			fileContents.forEach(content => {
-				let mod = JSON.parse(JSON.stringify(content));
-				let pilotFromJson = mod && mod.default ? mod.default : mod;
-				// In case the pilot was added from a copy on compcon via sharecode, remove the "reference mark" symbol
-				if (pilotFromJson && pilotFromJson.name) pilotFromJson.name = pilotFromJson.name.replace("※", "");
-				if (pilotFromJson && pilotFromJson.callsign) pilotFromJson.callsign = pilotFromJson.callsign.replace("※", "");
-				let pilotFromVue = {};
-				if (pilotFromJson && pilotFromJson.callsign && this.pilotSpecialInfo) {
-					pilotFromVue = this.pilotSpecialInfo[pilotFromJson.callsign.toUpperCase()] || {};
-				}
-				let pilot = {
-					...pilotFromJson,
-					...pilotFromVue,
-				};
-				if (!pilot.clocks) pilot.clocks = [];
-				if (!pilot.reserves) pilot.reserves = [];
-				this.pilots = [...this.pilots, pilot];
-				pilot.clocks.forEach(content => {
-					let clock = {};
-					clock["type"] = `Pilot Project // ${pilot.callsign}`;
-					clock["result"] = "";
-					clock["name"] = content.title;
-					clock["description"] = content.description;
-					clock["value"] = content.progress;
-					clock["max"] = content.segments;
-					clock["color"] = "#3CB043";
-					this.clocks = [...this.clocks, clock];
-				});
-
-				pilot.reserves.forEach(content => {
-					let reserve = {};
-					reserve["type"] = content.type;
-					reserve["name"] = content.name;
-					reserve["description"] = content.description;
-					reserve["label"] = content.label;
-					reserve["cost"] = content.cost;
-					reserve["notes"] = content.notes;
-					reserve["callsign"] = pilot.callsign.toUpperCase();
-					this.reserves = [...this.reserves, reserve];
-				});
-			});
-			// expose for debugging in browser console
-			if (typeof window !== 'undefined') {
-				window.__pilots = this.pilots;
-				console.log('Pilots imported:', this.pilots.map(p=>p.callsign));
-			}
+			this.basePilots = fileContents.map(content => normalizePilot(content.default || content));
 		},
 	},
 };

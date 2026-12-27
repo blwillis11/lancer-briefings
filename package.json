@@ -15,6 +15,7 @@
 		"@massif/lancer-data": "^3.1.7",
 		"@oruga-ui/oruga-next": "^0.5.5",
 		"chart.js": "^3.9.1",
+		"dompurify": "^3.5.2",
 		"external-svg-loader": "^1.6.1",
 		"lancer-ktb-data": "^1.1.0",
 		"lancer-longrim-data": "^1.0.11",

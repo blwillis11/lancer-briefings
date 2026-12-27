@@ -63,7 +63,7 @@
           <div class="col">
             <div class="pilot-image-container">
               <div class="pilot-image-border">
-                <img :src="pilotPortrait" class="portrait" />
+                <img :src="pilotPortrait" class="portrait" @error="usePlaceholder($event, '/icons/pilot.svg')" />
               </div>
             </div>
           </div>
@@ -147,6 +147,7 @@ pilotGear() {
 },
 */
 
+import { mechPortrait, pilotPortrait, usePlaceholder } from '@/lib/pilot'
 import PilotModal from '@/components/modals/PilotModal.vue'
 import MechModal from '@/components/modals/MechModal.vue'
 
@@ -179,10 +180,10 @@ export default {
   },
   computed: {
     pilotPortrait() {
-      return `/pilots/${this.pilot.callsign.toUpperCase()}.webp`
+      return pilotPortrait(this.pilot)
     },
     mechPortrait() {
-      return `/mechs/${this.pilot.callsign.toUpperCase()}.webp`
+      return mechPortrait(this.pilot, this.activeMech)
     },
     pilotGear() {
       return [...lancerData.pilot_gear]
@@ -243,6 +244,7 @@ export default {
     this.getBond();
   },
   methods: {
+    usePlaceholder,
     getBond() {
       this.bond = this.bonds.find((obj) => {
         return obj.id === this.pilot.bondId
@@ -260,6 +262,7 @@ export default {
       } else {
         this.activeMech = {
           id: 'missing',
+          name: 'NO MECH ON FILE',
           frame: null,
           manufacturer: '',
           frame_description: '',
@@ -280,32 +283,13 @@ export default {
       this.activeMech.manufacturer = frame.source
       this.activeMech.mechtype = frame.mechtype.join(' // ')
     },
-    getHistory() {
-      if (this.pilot.history === "") {
-        return `<p> <h2> [ERR: REDACTED] </h2> </p>`
-      }
-
-      let response = "<p>"
-
-      if (this.pilot.text_appearance !== "") {
-        response += `<h2>APPEARANCE</h2> ${this.pilot.text_appearance} </hr>`;
-      }
-
-      if (this.pilot.history !== "") {
-        response += `<h2>HISTORY</h2> ${this.pilot.history} </hr>`;
-      }
-
-      response += "</p>"
-
-      return response;
-    },
     getSkill(skill) {
       let sk = this.skills.find((x) => x.id == skill.id);
-      return sk.name + " +" + (skill.rank * 2)
+      return (sk?.name || skill.id) + " +" + (skill.rank * 2)
     },
     getTalent(id, value) {
       let talent = this.talents.find((x) => x.id == id);
-      let response = talent.name + " "
+      let response = (talent?.name || id) + " "
 
       for (let i = 0; i < value; i++) {
         response += "I"
@@ -314,7 +298,7 @@ export default {
     },
     getLicense(id, value) {
       let frame = this.frames.find((x) => x.id == id);
-      let response = frame.source + " " + frame.name + " "
+      let response = (frame ? frame.source + " " + frame.name : id) + " "
 
       for (let i = 0; i < value; i++) {
         response += "I"
@@ -364,6 +348,7 @@ export default {
       })
     },
     mechModal() {
+      if (!this.activeMech.loadouts?.length) return
       this.$oruga.modal.open({
         component: MechModal,
         custom: true,
