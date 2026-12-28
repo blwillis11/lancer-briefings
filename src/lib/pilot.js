@@ -145,6 +145,21 @@ export function mergePilots(base, linked) {
 	return merged;
 }
 
+// Pilots refreshed from COMP/CON share links win unless a newer export was loaded by hand.
+// A mech picked on the Campaign page is kept either way.
+export function mergeSynced(pilots, synced) {
+	const time = pilot => new Date(pilot.lastModified || 0).getTime() || 0;
+	const samePilot = (a, b) => a.id === b.id || callsignKey(a) === callsignKey(b);
+	const fresher = synced
+		.map(pilot => ({ pilot, current: pilots.find(x => samePilot(x, pilot)) }))
+		.filter(({ pilot, current }) => !current || time(pilot) >= time(current))
+		.map(({ pilot, current }) => ({
+			...pilot,
+			chosenMechId: current?.chosenMechId || pilot.chosenMechId,
+		}));
+	return mergePilots(pilots, fresher);
+}
+
 export function pilotPortrait(pilot) {
 	return pilot.cloud_portrait || pilot.portrait || `/pilots/${callsignKey(pilot)}.webp`;
 }

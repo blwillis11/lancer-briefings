@@ -28,7 +28,8 @@ import Header from "./components/layout/Header.vue";
 import Sidebar from "./components/layout/Sidebar.vue";
 import Config from "@/assets/info/general-config.json";
 import { campaign } from "@/lib/campaign";
-import { callsignKey, mergePilots, normalizePilot } from "@/lib/pilot";
+import syncedPilots from "@/assets/campaign/synced-pilots.json";
+import { callsignKey, mergePilots, mergeSynced, normalizePilot } from "@/lib/pilot";
 
 export default {
 	components: {
@@ -54,7 +55,7 @@ export default {
 	},
 	computed: {
 		pilots() {
-			return mergePilots(this.basePilots, this.campaign.pilots).map(pilot => ({
+			return mergeSynced(mergePilots(this.basePilots, this.campaign.pilots), syncedPilots).map(pilot => ({
 				// The views write display names onto the pilot, so give them a copy
 				...normalizePilot(pilot),
 				...(this.pilotSpecialInfo[callsignKey(pilot)] || {}),

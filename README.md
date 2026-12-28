@@ -90,7 +90,15 @@ The Campaign page holds the pilots you load from COMP/CON, mission results, cloc
 2. Set mission results, tick clocks and write up sessions. Edits are kept in your own browser.
 3. To show them to the group, click `Save campaign file`, replace `src/assets/campaign/campaign.json` with the downloaded file, and commit it.
 
-The file is public if the repository or the site is public, so keep GM secrets out of it.
+### Refreshing pilots automatically
+
+`node scripts/refresh-pilots.mjs <links file>` opens each COMP/CON share link, exports the pilot and updates `src/assets/campaign/synced-pilots.json`. It needs [Playwright](https://playwright.dev/) with Chromium. The links file has one share link per line. Keep it out of the repository, because anyone with a link can copy the pilot. To stop showing a refreshed pilot, remove its link and its entry in `synced-pilots.json`.
+
+A link to one of the pilot's mechs also picks the mech that is shown. A newer export loaded by hand on the Campaign page wins over the refreshed copy.
+
+### Keeping secrets
+
+Everything in `campaign.json` is public if the repository or the site is public, so keep GM secrets out of it.
 
 ## Hosting Recommendations
 
