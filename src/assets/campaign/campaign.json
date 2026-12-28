@@ -1,0 +1,309 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-27T23:53:05.465Z",
+  "pilots": [
+    {
+      "id": "81bc0e55-c453-4565-9ffc-cae9256712a4",
+      "callsign": "Hellhound",
+      "name": "Jack Sterling-Boone",
+      "player_name": "",
+      "background": "Mechanic",
+      "level": 2,
+      "status": "ACTIVE",
+      "history": "",
+      "text_appearance": "",
+      "mechSkills": [
+        4,
+        0,
+        0,
+        0
+      ],
+      "skills": [
+        {
+          "id": "sk_assault",
+          "rank": 1,
+          "name": "Assault"
+        },
+        {
+          "id": "sk_charm",
+          "rank": 2,
+          "name": "Charm"
+        },
+        {
+          "id": "sk_hack_or_fix",
+          "rank": 1,
+          "name": "Hack or Fix"
+        },
+        {
+          "id": "sk_read_a_situation",
+          "rank": 1,
+          "name": "Read a Situation"
+        },
+        {
+          "id": "sk_stay_cool",
+          "rank": 1,
+          "name": "Stay Cool"
+        }
+      ],
+      "talents": [
+        {
+          "id": "t_executioner",
+          "rank": 3,
+          "name": "Executioner"
+        },
+        {
+          "id": "t_brawler",
+          "rank": 1,
+          "name": "Brawler"
+        },
+        {
+          "id": "t_duelist",
+          "rank": 1,
+          "name": "Duelist"
+        }
+      ],
+      "licenses": [
+        {
+          "id": "mf_blackbeard",
+          "rank": 2,
+          "name": "IPS-N Blackbeard"
+        }
+      ],
+      "reserves": [],
+      "clocks": [],
+      "bondId": "",
+      "cloud_portrait": "https://ds69h3g1zxwgy.cloudfront.net/8478b4d8-9071-7055-c8ad-81d8b5924b8e/images/HELLHOUNDp.webp",
+      "portrait": "",
+      "lastModified": 1798415507568,
+      "loadout": {
+        "name": "Loadout",
+        "armor": [
+          {
+            "id": "pg_heavy_hardsuit",
+            "name": "Heavy Hardsuit",
+            "flavorName": ""
+          }
+        ],
+        "weapons": [
+          {
+            "id": "pg_medium_signature",
+            "name": "Medium Signature",
+            "flavorName": ""
+          },
+          {
+            "id": "pg_light_signature",
+            "name": "Light Signature",
+            "flavorName": ""
+          }
+        ],
+        "gear": [
+          {
+            "id": "pg_tertiary_arm",
+            "name": "Tertiary Arm",
+            "flavorName": ""
+          },
+          {
+            "id": "pg_flexsuit",
+            "name": "Flexsuit",
+            "flavorName": ""
+          },
+          {
+            "id": "pg_mag_clamps",
+            "name": "Mag-Clamps",
+            "flavorName": ""
+          }
+        ]
+      },
+      "mechs": [
+        {
+          "id": "11736d33-7bd6-48de-a027-05034649f509",
+          "name": "Two for Flinching",
+          "frame": "mf_standard_pattern_i_everest",
+          "frameData": {
+            "name": "Everest",
+            "source": "GMS",
+            "mechtype": [
+              "Balanced"
+            ],
+            "description": "Most humans don’t think to ask about the history of the water they drink, the earth they walk, or the air they breathe. And yet, without water, earth, and air, there would be nowhere for humanity to make a home.<br>Just the same, the GMS-SP1 “Everest” is often taken for granted, its importance dismissed in favor of other, more specialized frames. A plain and unpretentious mech, defined by simple lines, functional grace, universal compatibility, and sturdy bulk, the Everest is as fundamental to the modern mechanized chassis as the natural world is to human life. The Everest isn’t the most specialized mech, but it is the backbone of our expansion imperative. From its shoulders, humanity steps.<br>Prior to GMS’s official adoption of the name, “Everest” was a use-name given to the frame by its pilots. Mount Everest – or Sagarmatha, or Chomolungma, as it has been called in older human tongues – is the tallest mountain on Cradle, though not the most prominent peak in known space, nor even the greatest in Cradle’s star system, yet pilots across the galaxy call their SP1s by that ancient name. Why?<br>The sentimental answer is that the name is a reminder of what was once the limit of human endurance – once the height of human achievement. To reach Everest’s summit was to defy death and stand atop the world – the culmination of months, even years, of training, investment, and hard work. Reaching the peak was also a triumph of the people, systems, and institutions behind the individual – a triumph too often left unacknowledged, or deliberately erased.<br>Sagarmatha. Chomolungma.<br>Even before the Fall, when the Massif vaults were built, some names – some stories – were given priority over others.<br>The real story behind the Everest’s name is likely much less deliberate. Somewhere along the line, a newly graduated pilot, frustrated by GMS’s plain naming conventions, painted “EVEREST” across the flank of their SP1. Maybe it was a callsign, or maybe it represented the pride they felt at success. Either way, the name stuck: others adopted the name, and over five centuries it grew to become the officially unofficial designation of the SP1 chassis.<br>Veteran pilots may never return to the Everest after moving on, but they’ll always remember reaching that first summit – the mountaintop where they proved they could plant their own flag at the peak of the world.<br>Sagarmatha. Chomolungma.<br>Everest – you’ll never forget it."
+          },
+          "cloud_portrait": "https://ds69h3g1zxwgy.cloudfront.net/8478b4d8-9071-7055-c8ad-81d8b5924b8e/images/RetrogradeMinisGMS.png",
+          "portrait": "",
+          "active_loadout_index": 0,
+          "loadouts": [
+            {
+              "id": "561c882e-7465-47c7-82eb-6503b3d39f56",
+              "name": "Primary",
+              "systems": [
+                {
+                  "id": "ms_synthetic_muscle_netting",
+                  "name": "Synthetic Muscle Netting",
+                  "flavorName": ""
+                },
+                {
+                  "id": "ms_synthetic_muscle_netting",
+                  "name": "Synthetic Muscle Netting",
+                  "flavorName": ""
+                },
+                {
+                  "id": "ms_comp_con_class_assistant_unit",
+                  "name": "COMP/CON-Class Assistant Unit",
+                  "flavorName": ""
+                },
+                {
+                  "id": "ms_custom_paint_job",
+                  "name": "Custom Paint Job",
+                  "flavorName": ""
+                }
+              ],
+              "mounts": [
+                {
+                  "mount_type": "Main",
+                  "slots": [
+                    {
+                      "size": "Main",
+                      "weapon": {
+                        "id": "mw_assault_rifle",
+                        "name": "Assault Rifle",
+                        "flavorName": ""
+                      }
+                    }
+                  ],
+                  "extra": []
+                },
+                {
+                  "mount_type": "Flex",
+                  "slots": [
+                    {
+                      "size": "Flex",
+                      "weapon": {
+                        "id": "mw_chain_axe",
+                        "name": "Chain Axe",
+                        "flavorName": ""
+                      }
+                    }
+                  ],
+                  "extra": [
+                    {
+                      "size": "Auxiliary",
+                      "weapon": null
+                    }
+                  ]
+                },
+                {
+                  "mount_type": "Heavy",
+                  "slots": [
+                    {
+                      "size": "Heavy",
+                      "weapon": {
+                        "id": "mw_heavy_charged_blade",
+                        "name": "Heavy Charged Blade",
+                        "flavorName": ""
+                      }
+                    }
+                  ],
+                  "extra": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "729ac43a-a4ba-45c3-9207-1abddeeef5c2",
+          "name": "Espada",
+          "frame": "mf_blackbeard",
+          "frameData": {
+            "name": "Blackbeard",
+            "source": "IPS-N",
+            "mechtype": [
+              "Striker"
+            ],
+            "description": "The Blackbeard is IPS-N’s aggressive solution to piracy: a front-facing, first-striking mech designed for environments in which combustible kinetic weapons are useless, dangerous, or likely to cause unnecessary collateral damage. With its distinctly slim frame, the Blackbeard doesn’t just look fast – it also has a reduced radar profile. This mech is hard to track and harder still to hit.<br>The Blackbeard range comprises two lines: the standard IPS-N/BB-L production line model, and the IPS-N/BB-Sk, a limited-release prototype purpose-built to house IPS-N’s SEKHMET-class NHPs."
+          },
+          "cloud_portrait": "https://d2c79xe1p61csc.cloudfront.net/frames/mf_blackbeard.png",
+          "portrait": "",
+          "active_loadout_index": 0,
+          "loadouts": [
+            {
+              "id": "10bc5db4-ad86-4422-814d-883e3142123e",
+              "name": "Primary",
+              "systems": [
+                {
+                  "id": "ms_synthetic_muscle_netting",
+                  "name": "Synthetic Muscle Netting",
+                  "flavorName": ""
+                },
+                {
+                  "id": "ms_comp_con_class_assistant_unit",
+                  "name": "COMP/CON-Class Assistant Unit",
+                  "flavorName": ""
+                },
+                {
+                  "id": "ms_pattern_a_smoke_charges",
+                  "name": "Pattern-A Smoke Charges",
+                  "flavorName": ""
+                }
+              ],
+              "mounts": [
+                {
+                  "mount_type": "Flex",
+                  "slots": [
+                    {
+                      "size": "Flex",
+                      "weapon": {
+                        "id": "mw_assault_rifle",
+                        "name": "Assault Rifle",
+                        "flavorName": ""
+                      }
+                    }
+                  ],
+                  "extra": [
+                    {
+                      "size": "Auxiliary",
+                      "weapon": null
+                    }
+                  ]
+                },
+                {
+                  "mount_type": "Main",
+                  "slots": [
+                    {
+                      "size": "Main",
+                      "weapon": {
+                        "id": "mw_shotgun",
+                        "name": "Shotgun",
+                        "flavorName": ""
+                      }
+                    }
+                  ],
+                  "extra": []
+                },
+                {
+                  "mount_type": "Heavy",
+                  "slots": [
+                    {
+                      "size": "Heavy",
+                      "weapon": {
+                        "id": "mw_nanocarbon_sword",
+                        "name": "Nanocarbon Sword",
+                        "flavorName": ""
+                      }
+                    }
+                  ],
+                  "extra": []
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "state": {
+        "active_mech_id": ""
+      },
+      "chosenMechId": "729ac43a-a4ba-45c3-9207-1abddeeef5c2"
+    }
+  ],
+  "missionStatus": {},
+  "clocks": [],
+  "log": []
+}

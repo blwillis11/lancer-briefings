@@ -8,7 +8,7 @@
 			{{ reserve.description }}
 		</div>
 		<div v-if="reserve.callsign" class="pilot">
-			<img :src="ownerImage" class="portrait" />
+			<img :src="ownerImage" class="portrait" @error="usePlaceholder($event, '/icons/pilot.svg')" />
 			<div class="name">
 				<h1>Reserve Owner</h1>
 				<h2>{{ reserve.callsign }}</h2>
@@ -18,6 +18,8 @@
 </template>
 
 <script>
+import { pilotPortrait, usePlaceholder } from "@/lib/pilot";
+
 export default {
 	name: "Reserve",
 	components: {},
@@ -41,10 +43,10 @@ export default {
 			});
 
 			if (pilot) {
-				return pilot.cloud_portrait;
+				return pilotPortrait(pilot);
 			}
 		},
 	},
-	methods: {},
+	methods: { usePlaceholder },
 };
 </script>

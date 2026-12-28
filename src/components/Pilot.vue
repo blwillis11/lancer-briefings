@@ -45,7 +45,7 @@
                 <br>
                 <div class="chip-container" v-for="talent in pilot.talents" :key="talent.id">
                   <span class="chip"><i aria-hidden="true" class="notranslate cci cci-talent"></i>{{
-                    getTalent(talent.id, talent.rank) }}</span>
+                    getTalent(talent) }}</span>
                 </div>
               </div>
             </div>
@@ -55,7 +55,7 @@
                 <br>
                 <div class="chip-container" v-for="license in pilot.licenses" :key="license.id">
                   <span class="chip"><i aria-hidden="true" class="notranslate cci cci-license"></i>{{
-                    getLicense(license.id, license.rank) }}</span>
+                    getLicense(license) }}</span>
                 </div>
               </div>
             </div>
@@ -63,7 +63,7 @@
           <div class="col">
             <div class="pilot-image-container">
               <div class="pilot-image-border">
-                <img :src="pilotPortrait" class="portrait" />
+                <img :src="pilotPortrait" class="portrait" @error="usePlaceholder($event, '/icons/pilot.svg')" />
               </div>
             </div>
           </div>
@@ -147,6 +147,7 @@ pilotGear() {
 },
 */
 
+import { activeMech, mechPortrait, pilotPortrait, usePlaceholder } from '@/lib/pilot'
 import PilotModal from '@/components/modals/PilotModal.vue'
 import MechModal from '@/components/modals/MechModal.vue'
 
@@ -179,10 +180,10 @@ export default {
   },
   computed: {
     pilotPortrait() {
-      return `/pilots/${this.pilot.callsign.toUpperCase()}.webp`
+      return pilotPortrait(this.pilot)
     },
     mechPortrait() {
-      return `/mechs/${this.pilot.callsign.toUpperCase()}.webp`
+      return mechPortrait(this.pilot, this.activeMech)
     },
     pilotGear() {
       return [...lancerData.pilot_gear]
@@ -243,80 +244,53 @@ export default {
     this.getBond();
   },
   methods: {
+    usePlaceholder,
     getBond() {
       this.bond = this.bonds.find((obj) => {
         return obj.id === this.pilot.bondId
       })
     },
     getActiveMech() {
-      const activeMechID = this.pilot && this.pilot.state ? this.pilot.state.active_mech_id : null
-      const mechs = Array.isArray(this.pilot && this.pilot.mechs) ? this.pilot.mechs : []
-      const mech = activeMechID ? mechs.find((obj) => obj && obj.id === activeMechID) : null
+      const mech = activeMech(this.pilot)
 
-      if (mech) {
-        this.activeMech = mech
-      } else if (mechs.length > 0) {
-        this.activeMech = mechs[0]
-      } else {
+      if (!mech) {
         this.activeMech = {
-          id: 'missing',
-          frame: null,
-          manufacturer: '',
+          name: 'NO MECH ON FILE',
+          manufacturer: 'N/A',
+          frame_name: 'N/A',
           frame_description: '',
-          frame_name: '',
           mechtype: '',
         }
+        return
       }
 
-      let frame = this.frames.find((obj) => {
-        return obj.id === this.activeMech.frame
-      })
-
-      if (!frame)
-        frame = lancerData.frames[0]
-
-      this.activeMech.frame_description = frame.description
-      this.activeMech.frame_name = frame.name
-      this.activeMech.manufacturer = frame.source
-      this.activeMech.mechtype = frame.mechtype.join(' // ')
-    },
-    getHistory() {
-      if (this.pilot.history === "") {
-        return `<p> <h2> [ERR: REDACTED] </h2> </p>`
+      const frame = this.frames.find((obj) => obj.id === mech.frame) || mech.frameData || {}
+      this.activeMech = {
+        ...mech,
+        frame_description: frame.description || '',
+        frame_name: frame.name || mech.frame || 'UNKNOWN FRAME',
+        manufacturer: frame.source || 'N/A',
+        mechtype: (frame.mechtype || []).join(' // '),
       }
-
-      let response = "<p>"
-
-      if (this.pilot.text_appearance !== "") {
-        response += `<h2>APPEARANCE</h2> ${this.pilot.text_appearance} </hr>`;
-      }
-
-      if (this.pilot.history !== "") {
-        response += `<h2>HISTORY</h2> ${this.pilot.history} </hr>`;
-      }
-
-      response += "</p>"
-
-      return response;
     },
     getSkill(skill) {
       let sk = this.skills.find((x) => x.id == skill.id);
-      return sk.name + " +" + (skill.rank * 2)
+      return (sk?.name || skill.name || skill.id) + " +" + (skill.rank * 2)
     },
-    getTalent(id, value) {
+    getTalent({ id, rank, name }) {
       let talent = this.talents.find((x) => x.id == id);
-      let response = talent.name + " "
+      let response = (talent?.name || name || id) + " "
 
-      for (let i = 0; i < value; i++) {
+      for (let i = 0; i < rank; i++) {
         response += "I"
       }
       return response;
     },
-    getLicense(id, value) {
+    getLicense({ id, rank, name }) {
       let frame = this.frames.find((x) => x.id == id);
-      let response = frame.source + " " + frame.name + " "
+      let response = (frame ? frame.source + " " + frame.name : name || id) + " "
 
-      for (let i = 0; i < value; i++) {
+      for (let i = 0; i < rank; i++) {
         response += "I"
       }
       return response;
@@ -364,6 +338,7 @@ export default {
       })
     },
     mechModal() {
+      if (!this.activeMech.loadouts?.length) return
       this.$oruga.modal.open({
         component: MechModal,
         custom: true,

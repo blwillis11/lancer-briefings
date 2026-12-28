@@ -58,13 +58,15 @@
       </div>
     </div>
     <div class="mech">
-      <img :src="mechPortrait" class="portrait">
+      <img :src="mechPortrait" class="portrait" @error="usePlaceholder($event, '/icons/mech.svg')">
     </div>
   </div>
 </template>
 
 <script>
 import { VueMarkdownIt } from '@f3ve/vue-markdown-it';
+import DOMPurify from 'dompurify';
+import { mechPortrait, pilotPortrait, usePlaceholder } from '@/lib/pilot';
 
 export default {
   components: {
@@ -116,22 +118,23 @@ export default {
   },
   computed: {
     pilotPortrait() {
-      return `/pilots/${this.pilot.callsign.toUpperCase()}.webp`
+      return pilotPortrait(this.pilot)
     },
     mechPortrait() {
-      return `/mechs/${this.pilot.callsign.toUpperCase()}.webp`
+      return mechPortrait(this.pilot, this.mech)
     },
   },
   methods: {
+    usePlaceholder,
     getActiveLoadout() {
       const activeLoadoutIdx = this.mech.active_loadout_index
-      this.activeLoadout = this.mech.loadouts[activeLoadoutIdx]
+      this.activeLoadout = this.mech.loadouts[activeLoadoutIdx] || this.mech.loadouts[0]
     },
     getMechMounts() {
       let resolveMountSlots = (type, item, idx, arr) => {
         item = item || {id: "", flavorName: ""}
         const mountObj = this.weaponsData.find((obj) => { return item.id === obj.id }) || null
-        item.flavorName = mountObj?.name || "";
+        item.flavorName = mountObj?.name || item.name || "";
 
         switch (type) {
           case 'Main':
@@ -173,14 +176,14 @@ export default {
       let resolveMechSystems = (item, idx, arr) => {
         item = item || {id: "", flavorName: ""}
         const mountObj = this.systemsData.find((obj) => { return item.id === obj.id }) || null
-        item.flavorName = mountObj?.name || "ERR: DATA NOT FOUND";
+        item.flavorName = mountObj?.name || item.name || "ERR: DATA NOT FOUND";
 
         this.mechSystems = [...this.mechSystems, item]
       }
       this.activeLoadout.systems.forEach(resolveMechSystems);
     },
     getFrameDescription(){
-      return `<p> ${this.mech.frame_description} </p>`
+      return DOMPurify.sanitize(`<p> ${this.mech.frame_description} </p>`)
     }
   },
 }

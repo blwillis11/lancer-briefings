@@ -20,13 +20,14 @@
 			<div class="rhombus-back">&nbsp;</div>
 		</div>
 		<div class="pilot">
-			<img :src="pilotPortrait" class="portrait" />
+			<img :src="pilotPortrait" class="portrait" @error="usePlaceholder($event, '/icons/pilot.svg')" />
 		</div>
 	</div>
 </template>
 
 <script>
 import { VueMarkdownIt } from '@f3ve/vue-markdown-it';
+import { mechPortrait, pilotBiography, pilotPortrait, usePlaceholder } from '@/lib/pilot';
 
 export default {
 	components: {
@@ -46,32 +47,17 @@ export default {
 	},
 	computed: {
     pilotPortrait() {
-      return `/pilots/${this.pilot.callsign.toUpperCase()}.webp`
+      return pilotPortrait(this.pilot)
     },
     mechPortrait() {
-      return `/mechs/${this.pilot.callsign}.webp`
+      return mechPortrait(this.pilot)
     },
 	},
 	methods: {
-		getHistory(){
-			if (this.pilot.history === ""){
-				return `<p> <h2> [ERR: REDACTED] </h2> </p>`
-			}
-
-			let response = "<p>"
-			
-			if (this.pilot.text_appearance !== ""){
-				response += `<h2>APPEARANCE</h2> ${this.pilot.text_appearance} </hr>`;
-			}
-
-			if (this.pilot.history !== ""){
-				response += `<h2>HISTORY</h2> ${this.pilot.history} </hr>`;
-			}
-
-			response += "</p>"
-
-			return response;
-		}
+		usePlaceholder,
+		getHistory() {
+			return pilotBiography(this.pilot);
+		},
 	},
 };
 </script>
